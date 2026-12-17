@@ -147,10 +147,25 @@ def run(dataset: str) -> dict:
 
     rdir = reports_dir(dataset)
     scores.to_parquet(out / "scores.parquet", index=False)
-    (rdir / "metrics.json").write_text(json.dumps(report, indent=2, default=float), encoding="utf-8")
-    pd.concat({k: v for k, v in curves.items()}, names=["model"]).reset_index(level=0).to_csv(rdir / "pr_curves.csv", index=False)
+    (rdir / "metrics.json").write_text(json.dumps(_clean(report), indent=1, allow_nan=False), encoding="utf-8")
+    pd.concat({k: v for k, v in curves.items()}, names=["model"]).reset_index(level=0).round(4).to_csv(rdir / "pr_curves.csv", index=False)
     _plots(dataset, curves, period_tables, report, rdir)
     return report
+
+
+def _clean(obj):
+    """Strict JSON: NaN/inf become null, numpy types become Python types, floats rounded."""
+    if isinstance(obj, dict):
+        return {str(k): _clean(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_clean(v) for v in obj]
+    if isinstance(obj, (np.integer,)):
+        return int(obj)
+    if isinstance(obj, (float, np.floating)):
+        return None if not np.isfinite(obj) else round(float(obj), 5)
+    if isinstance(obj, np.bool_):
+        return bool(obj)
+    return obj
 
 
 def _plots(dataset, curves, period_tables, report, rdir):

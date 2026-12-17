@@ -63,7 +63,7 @@ def per_period(df: pd.DataFrame, score_col: str, thr: float, period_col: str = "
     return pd.DataFrame(rows)
 
 
-def pr_curve_points(y, score, max_points: int = 300) -> pd.DataFrame:
+def pr_curve_points(y, score, max_points: int = 100) -> pd.DataFrame:
     p, r, _ = precision_recall_curve(np.asarray(y).astype(int), score)
     idx = np.unique(np.linspace(0, len(p) - 1, min(max_points, len(p))).astype(int))
     return pd.DataFrame({"recall": r[idx], "precision": p[idx]})
