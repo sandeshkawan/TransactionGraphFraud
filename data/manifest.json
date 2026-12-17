@@ -1,0 +1,63 @@
+{
+  "note": "Files in data/raw are NOT committed to git. Re-download with tgfd.download.",
+  "datasets": {
+    "elliptic": {
+      "publisher": "Elliptic (Weber et al., KDD'19 Workshop on Anomaly Detection in Finance)",
+      "landing_page": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
+      "mirror_note": "Unmodified copy of the three Elliptic CSV files hosted by PyTorch Geometric for its EllipticBitcoinDataset loader (no login needed). See https://pytorch-geometric.readthedocs.io/en/stable/_modules/torch_geometric/datasets/elliptic.html",
+      "license": "CC BY-NC-ND 4.0 (non-commercial, no derivatives of the data, attribution required)",
+      "retrieved_utc": "2026-12-17T12:32:44+00:00",
+      "files": [
+        {
+          "file": "data/raw/elliptic/elliptic_txs_features.csv",
+          "source_url": "https://data.pyg.org/datasets/elliptic/elliptic_txs_features.csv.zip",
+          "bytes": 689683771,
+          "sha256": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0"
+        },
+        {
+          "file": "data/raw/elliptic/elliptic_txs_features.csv.zip",
+          "source_url": "https://data.pyg.org/datasets/elliptic/elliptic_txs_features.csv.zip",
+          "bytes": 150601883,
+          "sha256": "d33d62159e64b5e889f1a7ea880227c612775b58d409598855e0c4400fa52b3e"
+        },
+        {
+          "file": "data/raw/elliptic/elliptic_txs_edgelist.csv",
+          "source_url": "https://data.pyg.org/datasets/elliptic/elliptic_txs_edgelist.csv.zip",
+          "bytes": 4470584,
+          "sha256": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e"
+        },
+        {
+          "file": "data/raw/elliptic/elliptic_txs_edgelist.csv.zip",
+          "source_url": "https://data.pyg.org/datasets/elliptic/elliptic_txs_edgelist.csv.zip",
+          "bytes": 1690631,
+          "sha256": "a2f9f6b67a39da2d8cf87fe77b9db89571ba6d880e5dd5b5991dc45c80fa34ec"
+        },
+        {
+          "file": "data/raw/elliptic/elliptic_txs_classes.csv",
+          "source_url": "https://data.pyg.org/datasets/elliptic/elliptic_txs_classes.csv.zip",
+          "bytes": 3305144,
+          "sha256": "93e2e7b2405c735ba752bf6ba06b947561deddd1f5a8fc91e46f6a4c0e439493"
+        },
+        {
+          "file": "data/raw/elliptic/elliptic_txs_classes.csv.zip",
+          "source_url": "https://data.pyg.org/datasets/elliptic/elliptic_txs_classes.csv.zip",
+          "bytes": 925698,
+          "sha256": "4ca957f0ceffd5dd164e255c7d5ad9ee69a6fa64ae1dd94d6f113e5ebf3b07ba"
+        }
+      ]
+    },
+    "synthetic_demo": {
+      "publisher": "this project (synthetic, not real data)",
+      "license": "same as this repository",
+      "retrieved_utc": "2026-12-17T15:20:51+00:00",
+      "files": [
+        {
+          "file": "data/raw/synthetic_demo/synthetic_transactions.csv",
+          "source_url": "generated locally by tgfd.synthetic",
+          "bytes": 6122880,
+          "sha256": "45c3365ef449abb74910103136929ad70c1d31a22dd45d48450f9e9a8730f41e"
+        }
+      ]
+    }
+  }
+}

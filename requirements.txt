@@ -1,0 +1,14 @@
+# Tested 2026-12-17 on Windows 11 with Python 3.13 (CPU only, no GPU or PyTorch needed).
+# Install: python -m pip install -r requirements.txt ; python -m pip install -e .
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+joblib==1.6.0
+pyarrow==26.0.1
+networkx==3.7
+plotly==7.2.0
+matplotlib==3.11.2
+streamlit==1.68.0
+PyYAML==6.0.5
+requests==2.34.2

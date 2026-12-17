@@ -1,0 +1,82 @@
+# Transaction Graph Fraud Detection - project configuration
+# All paths are relative to the project root (the folder that contains this file).
+
+random_seed: 42
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  models: models
+  reports: reports
+  manifest: data/manifest.json
+
+# Datasets the pipeline knows about. Each one is modelled and evaluated SEPARATELY
+# because their label definitions, features and graph structures differ.
+datasets:
+  elliptic:
+    display_name: "Elliptic Bitcoin transaction graph (public benchmark)"
+    kind: public_benchmark
+    prediction_unit: transaction_node
+    # Time steps 1-49 (about two weeks apart). Test = 35-49, the same test period as Weber et al. (2019).
+    split:
+      train_max_time_step: 29
+      val_max_time_step: 34
+    # Elliptic's own "Known issues" note says columns f23-f94 (address history) and f131-f166
+    # (forward/child neighbour aggregates) contain information from AFTER the transaction.
+    # The leak-safe models use only f2-f22 (local) and f95-f130 (backward/parent aggregates).
+    include_upper_bound_all_features: true
+
+  ibm_aml_hi_small:
+    display_name: "IBM AMLworld HI-Small (synthetic public benchmark)"
+    kind: public_benchmark
+    prediction_unit: transaction_edge
+    raw_file: HI-Small_Trans.csv
+    # Kaggle notes that a few transactions fall after the "primary" date range and that they are all
+    # laundering. They are dropped by default so they cannot inflate the test score.
+    primary_period_end: "2022-09-11"   # exclusive (primary range is Sep 1-10, 2022)
+    drop_after_primary_period: true
+    split:                             # chronological fractions of transactions
+      train_frac: 0.6
+      val_frac: 0.2
+
+  synthetic_demo:
+    display_name: "Synthetic demo data (NOT real, generated locally)"
+    kind: synthetic
+    prediction_unit: transaction_edge
+    n_accounts: 3000
+    n_days: 60
+    n_normal_transactions: 60000
+    n_laundering_groups: 120
+    split:
+      train_frac: 0.6
+      val_frac: 0.2
+
+model:
+  # scikit-learn HistGradientBoostingClassifier, CPU only
+  max_iter: 400
+  learning_rate: 0.05
+  max_leaf_nodes: 31
+  l2_regularization: 1.0
+  early_stopping: true
+  class_weight: balanced
+
+graph_features:
+  # rolling windows (hours) for account-graph datasets
+  windows_hours: [24, 168]
+  # number of propagation hops over parent (earlier) transactions for Elliptic
+  elliptic_hops: 2
+
+evaluation:
+  # fixed thresholds reported for every model, plus a threshold tuned on the validation split
+  fixed_thresholds: [0.5, 0.8]
+  # tuned threshold: highest threshold on validation that reaches this recall
+  target_recall: 0.7
+  # an investigation team can review K cases (per whole test period)
+  top_k: [50, 100, 500, 1000]
+  # extra random seeds used to check that baseline-vs-graph differences are not noise
+  extra_seeds: [1, 2, 3, 4]
+
+dashboard:
+  max_neighbourhood_nodes: 60
+  neighbourhood_hops: 2
+  default_review_threshold: 0.5

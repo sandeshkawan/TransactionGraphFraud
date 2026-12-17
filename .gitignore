@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+
+# Data and artefacts (re-create with the commands in README.md)
+data/raw/
+data/processed/
+models/
+*.zip
+*.csv
+!reports/**/*.csv
+
+# Secrets - never commit
+.env
+*.key
+kaggle.json
+.streamlit/secrets.toml
